@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Harmful Link Detector</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 550px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 14px;
+            margin: 15px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 13px 30px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .SAFE { color: #22c55e; }
+        .SUSPICIOUS { color: orange; }
+        .DANGEROUS { color: red; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡️ Harmful Link Detector</h1>
+
+    <p>Check whether a URL is safe or suspicious.</p>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="url"
+            placeholder="Enter website URL..."
+            required
+        >
+
+        <br>
+
+        <button type="submit">Scan Link</button>
+
+    </form>
+
+    {% if result %}
+
+        <h2>Scan Result</h2>
+
+        <h2 class="{{ result.status }}">
+            {{ result.status }}
+        </h2>
+
+        <p>{{ result.url }}</p>
+
+        <h3>Detection Details</h3>
+
+        {% for reason in result.reasons %}
+            <p>⚠️ {{ reason }}</p>
+        {% endfor %}
+
+        {% if not result.reasons %}
+            <p>✓ No suspicious patterns detected.</p>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
